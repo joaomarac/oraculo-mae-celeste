@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oráculo Mãe Celeste</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;background:#08000F;}
+:root{
+  --bg:#08000F;
+  --p1:#9B4DFF;--p2:#C084FF;--pk:#FF6EC7;
+  --brd:rgba(155,77,255,0.22);--brd2:rgba(155,77,255,0.55);
+  --t1:#F5F0FF;--t2:#C0A0E0;--t3:#7A5AA0;
+  --white:#FFFFFF;--off:#F8F4FF;
+}
+body{color:var(--t1);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;}
+
+canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.nebula{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 5%,rgba(120,40,220,0.2) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 40% at 85% 80%,rgba(200,80,255,0.1) 0%,transparent 55%);}
+.page{position:relative;z-index:2;width:100%;}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+
+/* ══ HEADER COMPACTO ══ */
+.header{
+  width:100%;padding:24px 24px 20px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+
+/* emblema menor */
+.emblem{width:80px;height:80px;margin:0 auto 12px;}
+.emblem svg{width:100%;height:100%;}
+
+.site-name{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(26px,6vw,52px);font-weight:900;
+  line-height:1;letter-spacing:2px;
+  background:linear-gradient(135deg,#FFFFFF 0%,#E0B8FF 30%,#9B4DFF 60%,#FF6EC7 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(155,77,255,0.35));
+  margin-bottom:4px;
+}
+.site-sub{font-family:'Cinzel',serif;font-size:11px;letter-spacing:5px;color:var(--t3);text-transform:uppercase;margin-bottom:14px;font-weight:600;}
+
+/* ══ HOOK — curto e direto ══ */
+.hook{
+  width:100%;max-width:720px;margin:0 auto 20px;
+  background:linear-gradient(135deg,rgba(30,0,62,0.97),rgba(12,0,24,0.99));
+  border:1px solid rgba(155,77,255,0.4);border-radius:20px;
+  padding:24px 32px;text-align:center;position:relative;overflow:hidden;
+}
+.hook::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--p1),var(--pk),transparent);}
+
+.hook-line1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(22px,4.5vw,38px);
+  color:#FFFFFF;font-weight:900;line-height:1.25;margin-bottom:12px;
+  text-shadow:0 2px 20px rgba(155,77,255,0.5);
+  letter-spacing:1px;
+}
+.hook-line1 span{
+  background:linear-gradient(90deg,#D4A0FF,#FF6EC7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-weight:900;
+}
+.hook-line2{
+  font-size:clamp(15px,2.8vw,20px);
+  font-style:normal;color:#EAD8FF;
+  line-height:1.7;margin-bottom:16px;
+  font-weight:600;font-family:'Cormorant Garamond',Georgia,serif;
+}
+.hook-line2 strong{
+  color:#FFFFFF;font-weight:900;
+  font-family:'Cinzel',serif;
+  display:block;font-size:1.05em;margin:4px 0;
+}
+.hook-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:0;}
+.pill{
+  background:rgba(155,77,255,0.2);
+  border:2px solid rgba(192,132,255,0.6);
+  color:#EAD8FF;border-radius:40px;padding:9px 20px;
+  font-size:14px;font-family:'Cinzel',serif;letter-spacing:1px;font-weight:700;
+}
+.hook-phrase{
+  font-family:'Cinzel',serif;
+  font-size:clamp(16px,2.8vw,22px);
+  color:#FFFFFF;font-weight:800;
+  background:rgba(155,77,255,0.12);
+  border-left:4px solid var(--p1);
+  border-radius:0 12px 12px 0;
+  padding:12px 20px;
+  text-align:left;
+  line-height:1.4;
+  letter-spacing:0.3px;
+}
+
+/* ══ CTA HERO ══ */
+.hero-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#9B4DFF,#FF6EC7);
+  color:#fff;padding:16px 44px;border-radius:60px;
+  font-family:'Cinzel',serif;font-size:14px;font-weight:900;
+  letter-spacing:3px;text-transform:uppercase;cursor:pointer;border:none;
+  box-shadow:0 0 40px rgba(155,77,255,0.35);transition:all .3s;
+  margin-bottom:16px;
+}
+.hero-cta:hover{filter:brightness(1.1);transform:translateY(-2px);}
+
+/* faixa signos */
+.zodiac-strip{overflow:hidden;width:100%;margin-bottom:0;opacity:.3;}
+.z-inner{display:flex;width:max-content;animation:zsc 34s linear infinite;}
+@keyframes zsc{to{transform:translateX(-50%)}}
+.zsign{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--p1);padding:0 16px;text-transform:uppercase;}
+
+/* ══ DIVISOR ══ */
+.divider{
+  width:100%;padding:20px 24px;
+  display:flex;align-items:center;gap:14px;
+}
+.divl{flex:1;height:1px;}
+.divl.l{background:linear-gradient(to right,transparent,rgba(155,77,255,0.4));}
+.divl.r{background:linear-gradient(to left,transparent,rgba(155,77,255,0.4));}
+.div-txt{font-family:'Cinzel Decorative',serif;font-size:clamp(16px,3vw,22px);
+  color:var(--white);white-space:nowrap;text-align:center;}
+.div-txt span{background:linear-gradient(90deg,#C084FF,#FF6EC7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* ══ GRATUITO — destaque total ══ */
+.free-banner{
+  width:100%;margin:0 auto 32px;
+  background:linear-gradient(135deg,rgba(155,77,255,0.15),rgba(255,110,199,0.08));
+  border:2px solid rgba(155,77,255,0.5);border-radius:18px;
+  padding:24px 28px;display:flex;align-items:center;gap:20px;
+  position:relative;overflow:hidden;cursor:pointer;transition:all .3s;
+}
+.free-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--p1),var(--pk),transparent);}
+.free-banner:hover{border-color:rgba(155,77,255,0.8);transform:translateY(-2px);}
+.free-icon{font-size:44px;flex-shrink:0;line-height:1;}
+.free-info{flex:1;}
+.free-badge{display:inline-block;background:linear-gradient(135deg,var(--p1),var(--pk));color:#fff;
+  font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:2px;
+  padding:4px 14px;border-radius:20px;margin-bottom:6px;text-transform:uppercase;}
+.free-title{font-family:'Cinzel',serif;font-size:clamp(15px,2.5vw,19px);color:var(--white);margin-bottom:4px;}
+.free-desc{font-size:14px;font-style:italic;color:var(--t2);}
+.btn-free-sm{flex-shrink:0;border:1px solid var(--p1);color:var(--p2);background:transparent;
+  padding:12px 24px;border-radius:40px;font-family:'Cinzel',serif;font-size:11px;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;white-space:nowrap;}
+.btn-free-sm:hover{background:rgba(155,77,255,0.2);}
+
+/* ══ PRODUTOS — cards brancos ══ */
+.sec-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:5px;text-transform:uppercase;
+  text-align:center;margin-bottom:8px;
+  background:linear-gradient(90deg,var(--p1),var(--pk));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sec-title{font-family:'Cinzel Decorative',serif;font-size:clamp(20px,4vw,30px);
+  text-align:center;color:var(--white);margin-bottom:6px;line-height:1.3;}
+.sec-sub{font-size:15px;font-style:italic;color:var(--t2);text-align:center;margin-bottom:32px;}
+
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-bottom:30px;}
+@media(max-width:660px){.pgrid{grid-template-columns:1fr;gap:24px;}}
+@media(min-width:661px) and (max-width:860px){.pgrid{grid-template-columns:1fr 1fr;gap:20px;}}
+
+/* CARD BRANCO — destaque total */
+.pc{
+  background:#FFFFFF;
+  border-radius:24px;padding:0;
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  transition:all .35s;cursor:pointer;
+  box-shadow:0 6px 28px rgba(0,0,0,0.3);
+}
+.pc:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(155,77,255,0.35);}
+.pc.hot{background:#FFFFFF;box-shadow:0 6px 28px rgba(155,77,255,0.4);}
+
+/* topo colorido do card */
+.pc-top{
+  padding:24px 22px 16px;
+  background:linear-gradient(180deg,#1A0038,#2D0060);
+  position:relative;
+}
+.pc.hot .pc-top{background:linear-gradient(180deg,#3D0090,#9B4DFF);}
+
+.pc-badge{
+  position:absolute;top:12px;right:12px;
+  background:linear-gradient(135deg,#FF6EC7,#9B4DFF);
+  color:#fff;font-family:'Cinzel',serif;font-size:9px;font-weight:700;
+  letter-spacing:1.5px;padding:5px 14px;border-radius:20px;
+  text-transform:uppercase;white-space:nowrap;}
+
+.pc-emoji{font-size:40px;line-height:1;display:block;margin-bottom:10px;}
+.pc-name{font-family:'Cinzel',serif;font-size:20px;font-weight:900;color:#FFFFFF;line-height:1.3;letter-spacing:0.5px;}
+
+/* corpo branco do card */
+.pc-body{padding:22px 24px 24px;flex:1;display:flex;flex-direction:column;background:#FFFFFF;}
+.pc-desc{font-size:18px;font-style:normal;color:#1A0030;line-height:1.65;margin-bottom:16px;flex:1;font-weight:600;font-family:'Georgia',serif;}
+.pc-list{display:flex;flex-direction:column;gap:13px;margin-bottom:18px;}
+.pc-li{font-size:19px;color:#2A0050;display:flex;align-items:flex-start;gap:10px;line-height:1.5;font-weight:700;font-family:'Georgia',serif;}
+.pc-li::before{content:'✦';color:var(--p1);font-size:14px;margin-top:3px;flex-shrink:0;}
+.pc-price{font-family:'Cinzel',serif;font-size:36px;font-weight:900;
+  background:linear-gradient(90deg,#6B1FD0,#B84FEF);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:16px;}
+.pc-price small{font-size:15px;color:#6A50A0;font-weight:600;font-family:'Georgia',serif;}
+.btn-pc{
+  width:100%;background:linear-gradient(135deg,#9B4DFF,#FF6EC7);
+  color:#fff;border:none;padding:17px;border-radius:40px;
+  font-family:'Cinzel',serif;font-size:16px;font-weight:900;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s;
+  box-shadow:0 4px 15px rgba(155,77,255,0.3);
+}
+.btn-pc:hover{filter:brightness(1.1);}
+.pc.hot .btn-pc{background:linear-gradient(135deg,#7B2FE0,#FF2FA0);}
+
+/* ══ ESPELHO DOR ══ */
+.pain-sec{padding:48px 0 0;}
+.pain-sec::before{content:'';display:block;height:1px;margin-bottom:48px;
+  background:linear-gradient(to right,transparent,rgba(155,77,255,0.3),rgba(255,110,199,0.15),transparent);}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:580px){.pain-grid{grid-template-columns:1fr;}}
+.pain-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(155,77,255,0.2);border-radius:16px;
+  padding:22px 20px;transition:all .35s;position:relative;overflow:hidden;
+}
+.pain-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(to bottom,var(--p1),var(--pk));}
+.pain-card:hover{border-color:var(--brd2);transform:translateY(-3px);}
+.pain-emoji{font-size:36px;display:block;margin-bottom:12px;}
+.pain-title{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:var(--white);margin-bottom:8px;}
+.pain-text{font-size:16px;font-style:italic;color:var(--t2);line-height:1.7;}
+
+/* ══ GAYA ══ */
+.gaya-sec{padding:48px 0;text-align:center;}
+.gaya-sec::before{content:'';display:block;height:1px;margin-bottom:48px;
+  background:linear-gradient(to right,transparent,rgba(155,77,255,0.3),rgba(255,110,199,0.15),transparent);}
+.gaya-orb{width:100px;height:100px;border-radius:50%;
+  background:radial-gradient(circle at 30% 28%,#2A0060,#08000F);
+  border:1px solid rgba(155,77,255,0.6);display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;font-size:50px;line-height:1;
+  box-shadow:0 0 70px rgba(120,30,230,0.5),inset 0 0 40px rgba(80,10,160,0.3);
+  animation:orb 5s ease-in-out infinite;}
+@keyframes orb{0%,100%{box-shadow:0 0 70px rgba(120,30,230,0.5);}50%{box-shadow:0 0 110px rgba(180,80,255,0.7);}}
+.gaya-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:5px;color:var(--t3);text-transform:uppercase;margin-bottom:6px;}
+.gaya-name{font-family:'Cinzel Decorative',serif;font-size:28px;margin-bottom:12px;
+  background:linear-gradient(135deg,#FFFFFF,#C084FF 40%,#FF6EC7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.gaya-quote{font-size:20px;font-style:italic;color:var(--t1);max-width:500px;margin:0 auto 10px;line-height:1.8;}
+.gaya-quote em{background:linear-gradient(90deg,#C084FF,#FF6EC7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.gaya-desc{font-size:15px;color:var(--t2);font-style:italic;max-width:460px;margin:0 auto;line-height:1.9;}
+
+/* ══ DEPOIMENTOS ══ */
+.tests-sec{padding:48px 0;}
+.tests-sec::before{content:'';display:block;height:1px;margin-bottom:48px;
+  background:linear-gradient(to right,transparent,rgba(155,77,255,0.3),rgba(255,110,199,0.15),transparent);}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:660px){.tgrid{grid-template-columns:1fr;}}
+@media(min-width:661px) and (max-width:860px){.tgrid{grid-template-columns:1fr 1fr;}}
+.tc{background:#FFFFFF;border-radius:16px;padding:22px 20px;transition:all .3s;
+  box-shadow:0 2px 12px rgba(0,0,0,0.2);}
+.tc:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(155,77,255,0.2);}
+.tc-stars{font-size:20px;letter-spacing:3px;margin-bottom:12px;color:#FFD700;}
+.tc-text{font-size:16px;font-style:italic;color:#2A1040;line-height:1.8;margin-bottom:14px;}
+.tc-name{font-size:13px;color:#7A50A0;letter-spacing:2px;text-transform:uppercase;font-weight:600;}
+
+/* ══ CTA FINAL ══ */
+.cta-sec{padding:48px 0 60px;text-align:center;}
+.cta-sec::before{content:'';display:block;height:1px;margin-bottom:48px;
+  background:linear-gradient(to right,transparent,rgba(155,77,255,0.3),rgba(255,110,199,0.15),transparent);}
+.cta-big{font-family:'Cinzel Decorative',serif;font-size:clamp(18px,4vw,30px);
+  color:var(--white);line-height:1.4;margin-bottom:8px;}
+.cta-big span{background:linear-gradient(90deg,#C084FF,#FF6EC7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cta-sub{font-size:16px;color:var(--t2);font-style:italic;margin-bottom:28px;}
+.btn-main{display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--p1),var(--pk));
+  color:#fff;padding:18px 52px;border-radius:60px;
+  font-family:'Cinzel',serif;font-size:13px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;cursor:pointer;border:none;
+  box-shadow:0 0 44px rgba(155,77,255,0.3);transition:all .3s;}
+.btn-main:hover{filter:brightness(1.1);transform:translateY(-3px);}
+.cta-note{margin-top:14px;font-size:13px;color:var(--t3);font-style:italic;}
+
+/* ══ FOOTER ══ */
+footer{border-top:1px solid rgba(155,77,255,0.12);padding:36px 24px;text-align:center;}
+.f-logo{font-family:'Cinzel Decorative',serif;font-size:20px;margin-bottom:6px;
+  background:linear-gradient(135deg,#FFFFFF,#C084FF 50%,#FF6EC7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.f-tag{font-size:13px;color:var(--t3);font-style:italic;}
+.f-copy{font-size:11px;color:rgba(122,90,160,0.4);margin-top:10px;}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ══ TRUST BADGES ══ */
+.trust-badge{
+  background:rgba(155,77,255,0.12);
+  border:1px solid rgba(155,77,255,0.3);
+  color:var(--t2);border-radius:40px;
+  padding:10px 20px;font-family:'Georgia',serif;
+  font-size:15px;font-weight:600;white-space:nowrap;
+}
+
+/* ══ BARRA LUNAR (topo fixo) ══ */
+.lunar-bar{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:linear-gradient(135deg,#3D0090,#9B4DFF);
+  color:#fff;padding:10px 16px;
+  display:flex;align-items:center;gap:10px;
+  font-family:'Georgia',serif;font-size:14px;font-weight:600;
+  box-shadow:0 2px 20px rgba(155,77,255,0.5);
+}
+.lunar-txt{flex:1;}
+.lunar-cta{
+  background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.5);
+  color:#fff;padding:6px 16px;border-radius:20px;
+  font-family:'Cinzel',serif;font-size:12px;font-weight:700;
+  cursor:pointer;white-space:nowrap;letter-spacing:1px;
+}
+.lunar-close{
+  background:transparent;border:none;color:rgba(255,255,255,0.7);
+  font-size:18px;cursor:pointer;padding:0 4px;line-height:1;
+}
+
+/* ══ POPUP PROVA SOCIAL ══ */
+.sale-pop{
+  position:fixed;bottom:90px;left:16px;z-index:998;
+  background:#1A0038;border:1px solid rgba(155,77,255,0.5);
+  border-radius:16px;padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+  transform:translateX(-200%);transition:transform 0.5s ease;
+  max-width:280px;
+}
+.sale-pop.show{transform:translateX(0);}
+.pop-name{font-family:'Cinzel',serif;font-size:14px;color:#E0B8FF;font-weight:700;}
+.pop-info{font-size:13px;color:var(--t2);font-family:'Georgia',serif;}
+.pop-info strong{color:#FF6EC7;}
+
+/* ══ WHATSAPP FLUTUANTE ══ */
+.wabtn{
+  position:fixed;bottom:90px;right:16px;z-index:998;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,0.4);
+  transition:transform .3s;text-decoration:none;
+  animation:wa-pulse 2.5s ease-in-out infinite;
+}
+.wabtn:hover{transform:scale(1.1);}
+@keyframes wa-pulse{
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4);}
+  50%{box-shadow:0 4px 35px rgba(37,211,102,0.7);}
+}
+
+/* ══ BARRA FIXA MOBILE ══ */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:997;
+  background:linear-gradient(135deg,rgba(8,0,15,0.98),rgba(20,0,40,0.99));
+  border-top:1px solid rgba(155,77,255,0.4);
+  padding:12px 16px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 -4px 20px rgba(0,0,0,0.4);
+}
+.sticky-pix{
+  font-family:'Georgia',serif;font-size:13px;
+  color:var(--t2);white-space:nowrap;font-weight:600;
+}
+.sticky-btn{
+  flex:1;background:linear-gradient(135deg,#9B4DFF,#FF6EC7);
+  color:#fff;border:none;padding:14px 20px;border-radius:40px;
+  font-family:'Cinzel',serif;font-size:14px;font-weight:900;
+  letter-spacing:1px;cursor:pointer;
+  box-shadow:0 0 20px rgba(155,77,255,0.4);
+  animation:btn-glow 2s ease-in-out infinite;
+}
+@keyframes btn-glow{
+  0%,100%{box-shadow:0 0 20px rgba(155,77,255,0.4);}
+  50%{box-shadow:0 0 35px rgba(155,77,255,0.7),0 0 50px rgba(255,110,199,0.3);}
+}
+
+/* Ajuste de topo para a barra lunar */
+.page{padding-top:44px;}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="nebula"></div>
+
+<div class="page">
+
+<!-- ══ HEADER COMPACTO ══ -->
+<div class="header">
+
+  <!-- Emblema -->
+  <div class="emblem">
+    <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="eg" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(155,77,255,0.22)"/>
+          <stop offset="100%" stop-color="rgba(8,0,15,0)"/>
+        </radialGradient>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#C084FF"/><stop offset="100%" stop-color="#FF6EC7"/>
+        </linearGradient>
+        <filter id="gf"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="90" cy="90" r="88" fill="url(#eg)"/>
+      <circle cx="90" cy="90" r="84" fill="none" stroke="rgba(155,77,255,0.15)" stroke-width="0.6"/>
+      <circle cx="90" cy="90" r="68" fill="none" stroke="rgba(155,77,255,0.2)" stroke-width="0.5"/>
+      <g stroke="rgba(155,77,255,0.1)" stroke-width="0.5">
+        <line x1="90" y1="6" x2="90" y2="174"/><line x1="6" y1="90" x2="174" y2="90"/>
+        <line x1="27" y1="27" x2="153" y2="153"/><line x1="153" y1="27" x2="27" y2="153"/>
+      </g>
+      <g style="transform-origin:90px 90px;animation:spin 60s linear infinite">
+        <path d="M90 22C70 30 58 50 58 68C58 86 70 102 90 108C74 108 52 96 52 68C52 40 72 22 90 22Z" fill="url(#lg)" opacity="0.85"/>
+        <polygon points="90,38 92,52 106,54 92,56 90,70 88,56 74,54 88,52" fill="rgba(255,255,255,0.9)" opacity="0.8"/>
+        <circle cx="90" cy="10" r="2.5" fill="#C084FF" filter="url(#gf)"/>
+        <circle cx="162" cy="55" r="2" fill="#FF6EC7" filter="url(#gf)"/>
+        <circle cx="162" cy="125" r="2.5" fill="#C084FF" filter="url(#gf)"/>
+        <circle cx="90" cy="170" r="2" fill="#FF6EC7" filter="url(#gf)"/>
+        <circle cx="18" cy="125" r="2.5" fill="#C084FF" filter="url(#gf)"/>
+        <circle cx="18" cy="55" r="2" fill="#FF6EC7" filter="url(#gf)"/>
+      </g>
+      <circle cx="90" cy="90" r="22" fill="rgba(8,0,15,0.92)" stroke="rgba(155,77,255,0.5)" stroke-width="1"/>
+      <ellipse cx="90" cy="90" rx="13" ry="7" fill="none" stroke="url(#lg)" stroke-width="1"/>
+      <circle cx="90" cy="90" r="2" fill="#C084FF" filter="url(#gf)"/>
+    </svg>
+  </div>
+
+  <h1 class="site-name">Oráculo Mãe Celeste</h1>
+  <p class="site-sub">Astrologia · Tarô · Oráculo Ancestral</p>
+
+  <div class="hook">
+    <p class="hook-line1">O universo já sabe.<br><span>Você ainda não!</span></p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+      <p class="hook-phrase">⚡ Por mais quanto tempo você vai ficar no escuro?</p>
+      <p class="hook-phrase">💜 Você merece a verdade — não promessas vazias.</p>
+      <p class="hook-phrase">🔒 Respostas diretas, claras e confidenciais.</p>
+    </div>
+    <div class="hook-pills">
+      <span class="pill">✦ Sem rodeios</span>
+      <span class="pill">✦ Respostas diretas</span>
+      <span class="pill">✦ 100% confidencial</span>
+      <span class="pill">✦ Entrega em 15min</span>
+    </div>
+  </div>
+
+  <button class="hero-cta" onclick="document.getElementById('consultas').scrollIntoView({behavior:'smooth'})">
+    ✦ &nbsp;Escolher minha consulta agora&nbsp; ✦
+  </button>
+
+  <div class="zodiac-strip"><div class="z-inner">
+    <span class="zsign">♈ Áries</span><span class="zsign">♉ Touro</span><span class="zsign">♊ Gêmeos</span><span class="zsign">♋ Câncer</span><span class="zsign">♌ Leão</span><span class="zsign">♍ Virgem</span><span class="zsign">♎ Libra</span><span class="zsign">♏ Escorpião</span><span class="zsign">♐ Sagitário</span><span class="zsign">♑ Capricórnio</span><span class="zsign">♒ Aquário</span><span class="zsign">♓ Peixes</span>
+    <span class="zsign">♈ Áries</span><span class="zsign">♉ Touro</span><span class="zsign">♊ Gêmeos</span><span class="zsign">♋ Câncer</span><span class="zsign">♌ Leão</span><span class="zsign">♍ Virgem</span><span class="zsign">♎ Libra</span><span class="zsign">♏ Escorpião</span><span class="zsign">♐ Sagitário</span><span class="zsign">♑ Capricórnio</span><span class="zsign">♒ Aquário</span><span class="zsign">♓ Peixes</span>
+  </div></div>
+
+</div><!-- /header -->
+
+<!-- ══ PRODUTOS — VISÍVEIS JÁ ══ -->
+<section id="consultas" style="padding:24px 0 60px;">
+  <div class="wrap">
+
+    <!-- GRATUITO em destaque -->
+    <div class="free-banner" onclick="alert('Receber palavra gratuita')">
+      <span class="free-icon">⭐</span>
+      <div class="free-info">
+        <span class="free-badge">Completamente Gratuito</span>
+        <p class="free-title">Sua Palavra Astral do Dia</p>
+        <p class="free-desc">O que os astros reservam para você hoje no amor? Receba agora — sem pagar nada.</p>
+      </div>
+      <button class="btn-free-sm">Receber grátis</button>
+    </div>
+
+    <p class="sec-label" style="margin-top:8px;">Escolha sua consulta</p>
+    <h2 class="sec-title">O que você precisa saber hoje?</h2>
+    <p class="sec-sub">Entregue em até 15 minutos · 24 horas por dia · 100% online</p>
+
+    <!-- FILEIRA 1 — LOW TICKET -->
+    <div class="pgrid">
+      <div class="pc">
+        <div class="pc-top">
+          <span class="pc-emoji">✨</span>
+          <p class="pc-name">Pergunta Rápida</p>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">Uma dúvida que pesa no seu coração — respondida de forma clara e direta.</p>
+          <div class="pc-list">
+            <span class="pc-li">1 pergunta ao oráculo</span>
+            <span class="pc-li">Resposta direta e objetiva</span>
+            <span class="pc-li">Orientação energética</span>
+          </div>
+          <p class="pc-price">R$ 19 <small>/ consulta</small></p>
+          <button class="btn-pc">Consultar agora</button>
+        </div>
+      </div>
+
+      <div class="pc hot">
+        <div class="pc-top">
+          <span class="pc-badge">✦ Mais escolhido</span>
+          <span class="pc-emoji">🔮</span>
+          <p class="pc-name">3 Perguntas ao Oráculo</p>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">Três perguntas sobre amor, retorno e sentimentos — leitura completa e profunda.</p>
+          <div class="pc-list">
+            <span class="pc-li">3 perguntas ao oráculo</span>
+            <span class="pc-li">Leitura energética completa</span>
+            <span class="pc-li">Orientação e próximos passos</span>
+          </div>
+          <p class="pc-price">R$ 37 <small>/ consulta</small></p>
+          <button class="btn-pc">Consultar agora</button>
+        </div>
+      </div>
+
+      <div class="pc">
+        <div class="pc-top">
+          <span class="pc-emoji">⚖️</span>
+          <p class="pc-name">Isso ou Aquilo?</p>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">Em dúvida entre dois caminhos ou duas pessoas? O oráculo revela a escolha certa.</p>
+          <div class="pc-list">
+            <span class="pc-li">Análise dos dois cenários</span>
+            <span class="pc-li">O melhor caminho para você</span>
+            <span class="pc-li">Consequências de cada escolha</span>
+          </div>
+          <p class="pc-price">R$ 35 <small>/ consulta</small></p>
+          <button class="btn-pc">Consultar agora</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILEIRA 2 — MÉDIO TICKET -->
+    <div class="pgrid">
+      <div class="pc">
+        <div class="pc-top">
+          <span class="pc-emoji">💔</span>
+          <p class="pc-name">Tem Volta?</p>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">Ele foi embora. Existe chance real de reconciliação? O que os astros revelam?</p>
+          <div class="pc-list">
+            <span class="pc-li">Energia do término</span>
+            <span class="pc-li">Chance de reconciliação</span>
+            <span class="pc-li">Próximos passos do destino</span>
+          </div>
+          <p class="pc-price">R$ 45 <small>/ consulta</small></p>
+          <button class="btn-pc">Consultar agora</button>
+        </div>
+      </div>
+
+      <div class="pc hot">
+        <div class="pc-top">
+          <span class="pc-badge">✦ Mais completo</span>
+          <span class="pc-emoji">🌙</span>
+          <p class="pc-name">Mapa do Amor Completo</p>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">Análise profunda do seu mapa astral com previsão dos próximos 3 meses e 5 perguntas.</p>
+          <div class="pc-list">
+            <span class="pc-li">Mapa astral do amor</span>
+            <span class="pc-li">5 perguntas ao oráculo</span>
+            <span class="pc-li">Previsão: próximos 3 meses</span>
+            <span class="pc-li">Orientação e rituais</span>
+          </div>
+          <p class="pc-price">R$ 67 <small>/ consulta</small></p>
+          <button class="btn-pc">Consultar agora</button>
+        </div>
+      </div>
+
+      <div class="pc">
+        <div class="pc-top">
+          <span class="pc-emoji">👁️</span>
+          <p class="pc-name">Raio-X do Crush</p>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">O que essa pessoa realmente sente por você? Quais são as intenções verdadeiras?</p>
+          <div class="pc-list">
+            <span class="pc-li">Energia entre vocês dois</span>
+            <span class="pc-li">Sentimentos reais dela/dele</span>
+            <span class="pc-li">Obstáculos e intenção real</span>
+          </div>
+          <p class="pc-price">R$ 55 <small>/ consulta</small></p>
+          <button class="btn-pc">Consultar agora</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILEIRA 3 — HIGH TICKET -->
+    <div class="pgrid">
+      <div class="pc">
+        <div class="pc-top">
+          <span class="pc-emoji">💫</span>
+          <p class="pc-name">Leitura Mensal</p>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">Energias, alertas e orientações para os próximos 30 dias da sua vida amorosa.</p>
+          <div class="pc-list">
+            <span class="pc-li">Energia amorosa do mês</span>
+            <span class="pc-li">Alertas e oportunidades</span>
+            <span class="pc-li">Orientações práticas</span>
+          </div>
+          <p class="pc-price">R$ 60 <small>/ consulta</small></p>
+          <button class="btn-pc">Consultar agora</button>
+        </div>
+      </div>
+
+      <div class="pc">
+        <div class="pc-top">
+          <span class="pc-emoji">🌀</span>
+          <p class="pc-name">Mandala Trimestral</p>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">Visão profunda das energias dos próximos 3 meses — amor e vida pessoal completa.</p>
+          <div class="pc-list">
+            <span class="pc-li">Previsão: próximos 3 meses</span>
+            <span class="pc-li">Amor, família e vida pessoal</span>
+            <span class="pc-li">Alertas e conselhos</span>
+          </div>
+          <p class="pc-price">R$ 120 <small>/ consulta</small></p>
+          <button class="btn-pc">Consultar agora</button>
+        </div>
+      </div>
+
+      <div class="pc hot">
+        <div class="pc-top">
+          <span class="pc-badge">✦ Sessão VIP</span>
+          <span class="pc-emoji">👑</span>
+          <p class="pc-name">Sessão Premium VIP</p>
+        </div>
+        <div class="pc-body">
+          <p class="pc-desc">A leitura mais completa — para quem quer profundidade total e respostas definitivas.</p>
+          <div class="pc-list">
+            <span class="pc-li">Mapa astral completo</span>
+            <span class="pc-li">10 perguntas ao oráculo</span>
+            <span class="pc-li">Previsão anual + ritual</span>
+            <span class="pc-li">Compatibilidade completa</span>
+          </div>
+          <p class="pc-price">R$ 147 <small>/ sessão vip</small></p>
+          <button class="btn-pc">Consultar agora</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ ESPELHO DOR ══ -->
+<section class="pain-sec">
+  <div class="wrap">
+    <p class="sec-label">O que trouxe você até aqui</p>
+    <h2 class="sec-title" style="margin-bottom:8px;">Você não está sozinha</h2>
+    <p class="sec-sub" style="margin-bottom:28px;">Muitas mulheres chegam até aqui com esse peso no peito — e encontram clareza.</p>
+    <div class="pain-grid">
+      <div class="pain-card"><span class="pain-emoji">💔</span><p class="pain-title">Ele sumiu sem explicação</p><p class="pain-text">Você fica checando o celular, repassando cada conversa. O oráculo revela a energia real por trás do silêncio.</p></div>
+      <div class="pain-card"><span class="pain-emoji">🌙</span><p class="pain-title">Aquela pessoa ainda pensa em você?</p><p class="pain-text">Tem noites que você sente algo — uma presença, uma saudade. Gaya lê essa energia com precisão.</p></div>
+      <div class="pain-card"><span class="pain-emoji">⚖️</span><p class="pain-title">Ficar ou ir embora?</p><p class="pain-text">Seu coração diz uma coisa, sua cabeça diz outra. Os astros mostram o caminho certo para você.</p></div>
+      <div class="pain-card"><span class="pain-emoji">🕊️</span><p class="pain-title">O amor que você espera ainda vai chegar?</p><p class="pain-text">Parece que todo mundo encontra seu par — menos você. O mapa astral revela quando e como ele virá.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GAYA ══ -->
+<section class="gaya-sec">
+  <div class="gaya-orb">🔮</div>
+  <p class="gaya-label">Conheça</p>
+  <p class="gaya-name">Oráculo Mãe Celeste</p>
+  <p class="gaya-quote">"Cada alma carrega um mapa escrito nas estrelas.<br><em>Eu apenas sei como lê-lo.</em>"</p>
+  <p class="gaya-desc">Sem rodeios. Sem meias verdades. Sem te enganar. Aqui você recebe respostas diretas e claras como você precisa — com cuidado e respeito.</p>
+</section>
+
+<!-- ══ DEPOIMENTOS ══ -->
+<section class="tests-sec"><div class="wrap">
+  <p class="sec-label">Vozes do universo</p>
+  <h2 class="sec-title" style="margin-bottom:32px;">O que dizem quem já consultou</h2>
+  <div class="tgrid">
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Recebi minha consulta em 10 minutos e fiquei chocada com a precisão. Descreveu exatamente o que acontecia com ele."</p><p class="tc-name">— Fernanda R., BH</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Me deu clareza que ninguém mais conseguiu. Valeu cada centavo — e foi muito mais do que esperava."</p><p class="tc-name">— Camila S., SP</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Às 2h da manhã, chorando, resolvi tentar. A resposta chegou rápido. Me senti acolhida e entendi o que fazer."</p><p class="tc-name">— Juliana M., Goiânia</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Fiz o raio-x do crush sem acreditar muito. Tudo que ela falou aconteceu exatamente assim. Agora consulto sempre!"</p><p class="tc-name">— Beatriz L., Curitiba</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"O 'isso ou aquilo' me deu clareza que nunca imaginaria. Tomei minha decisão com paz e sem arrependimentos."</p><p class="tc-name">— Renata P., RJ</p></div>
+    <div class="tc"><div class="tc-stars">★★★★★</div><p class="tc-text">"Já fiz 4 consultas. Sempre volto. É diferente de tudo que já vi — me sinto realmente ouvida pelo universo."</p><p class="tc-name">— Mariana C., Fortaleza</p></div>
+  </div>
+</div></section>
+
+<!-- ══ CTA FINAL ══ -->
+<section class="cta-sec"><div class="wrap">
+  <p class="cta-big">Não perca mais tempo no escuro.<br><span>O universo tem a sua resposta agora.</span></p>
+  <p class="cta-sub">Consulta confidencial, privada e entregue em até 15 minutos.</p>
+  <button class="btn-main" onclick="document.getElementById('consultas').scrollIntoView({behavior:'smooth'})">✦ &nbsp;Escolher minha consulta&nbsp; ✦</button>
+  <p class="cta-note">Sem rodeios · Sem meia verdade · Sem te enganar</p>
+</div></section>
+
+<section style="padding:0 0 48px"><div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
+    <div class="trust-badge">🔒 Pagamento Seguro</div>
+    <div class="trust-badge">⚡ Entrega em 15 minutos</div>
+    <div class="trust-badge">🔐 100% Confidencial</div>
+    <div class="trust-badge">💜 +5.000 atendidas</div>
+    <div class="trust-badge">↩️ Garantia de 7 dias</div>
+  </div>
+</div></section>
+
+<footer style="padding-bottom:100px;">
+  <p class="f-logo">Oráculo Mãe Celeste</p>
+  <p class="f-tag">Os astros nunca dormem — e o oráculo também não.</p>
+  <p class="f-copy">© 2025 Oráculo Mãe Celeste · Todos os direitos reservados · Consulta confidencial e privada</p>
+</footer>
+</div>
+
+<!-- BARRA LUNAR NO TOPO -->
+<div class="lunar-bar" id="lunarBar">
+  <span>🌕</span>
+  <span class="lunar-txt">Lua Cheia ativa — energias favoráveis para revelações até domingo</span>
+  <button class="lunar-cta" onclick="document.getElementById('consultas').scrollIntoView({behavior:'smooth'})">Consultar agora →</button>
+  <button class="lunar-close" onclick="document.getElementById('lunarBar').style.display='none'">✕</button>
+</div>
+
+<!-- POPUP PROVA SOCIAL -->
+<div class="sale-pop" id="salePop">
+  <span style="font-size:24px">🔮</span>
+  <div>
+    <div class="pop-name" id="popName">Camila de SP</div>
+    <div class="pop-info">adquiriu o <strong>Mapa do Amor Completo</strong></div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a class="wabtn" href="https://wa.me/5500000000000" target="_blank">
+  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- BARRA FIXA MOBILE -->
+<div class="sticky-bar">
+  <div class="sticky-pix">⚡ PIX · Cartão · Parcelado</div>
+  <button class="sticky-btn" onclick="document.getElementById('consultas').scrollIntoView({behavior:'smooth'})">✦ Escolher minha consulta</button>
+</div>
+
+<script>
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');
+function rsz(){cv.width=window.innerWidth;cv.height=window.innerHeight;}
+rsz();window.addEventListener('resize',rsz);
+const ST=[];
+for(let i=0;i<200;i++)ST.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*1.5+.2,a:Math.random()*Math.PI*2,sp:Math.random()*.005+.002,t:Math.floor(Math.random()*3)});
+const C=[[155,77,255],[255,110,199],[192,132,255]];
+function draw(){cx.clearRect(0,0,cv.width,cv.height);ST.forEach(s=>{s.a+=s.sp;const al=Math.abs(Math.sin(s.a))*.7+.07;const[r,g,b]=C[s.t];cx.beginPath();cx.arc(s.x,s.y,s.r,0,Math.PI*2);cx.fillStyle=`rgba(${r},${g},${b},${al*.45})`;cx.fill();if(s.r>1.2){cx.strokeStyle=`rgba(${r},${g},${b},${al*.12})`;cx.lineWidth=.6;cx.beginPath();cx.moveTo(s.x-s.r*3,s.y);cx.lineTo(s.x+s.r*3,s.y);cx.stroke();cx.beginPath();cx.moveTo(s.x,s.y-s.r*3);cx.lineTo(s.x,s.y+s.r*3);cx.stroke();}});requestAnimationFrame(draw);}
+draw();
+
+// Scroll reveal
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.style.opacity='1';en.target.style.transform='translateY(0)';}});},{threshold:.08});
+document.querySelectorAll('.pc,.pain-card,.tc,.free-banner,.trust-badge').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .6s ease,transform .6s ease';obs.observe(el);});
+
+// Prova social - popup de vendas
+const compradores=[
+  {nome:'Ana de Goiânia',produto:'Mapa do Amor Completo'},
+  {nome:'Juliana de SP',produto:'3 Perguntas ao Oráculo'},
+  {nome:'Fernanda do RJ',produto:'Raio-X do Crush'},
+  {nome:'Camila de BH',produto:'Tem Volta?'},
+  {nome:'Mariana de Fortaleza',produto:'Sessão Premium VIP'},
+  {nome:'Renata de Curitiba',produto:'Isso ou Aquilo?'},
+  {nome:'Patrícia de Salvador',produto:'Leitura Mensal'},
+  {nome:'Luciana de Recife',produto:'Mapa do Amor Completo'},
+];
+let popIdx=0;
+function showPop(){
+  const p=compradores[popIdx%compradores.length];
+  document.getElementById('popName').textContent=p.nome;
+  document.querySelector('.pop-info').innerHTML=`adquiriu o <strong>${p.produto}</strong>`;
+  const el=document.getElementById('salePop');
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),4000);
+  popIdx++;
+}
+setTimeout(()=>{showPop();setInterval(showPop,12000);},5000);
+
+// Hover glow nos cards
+document.querySelectorAll('.pc,.pain-card,.tc').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width*100).toFixed(1);
+    const y=((e.clientY-r.top)/r.height*100).toFixed(1);
+    if(c.classList.contains('pc')){
+      c.querySelector('.pc-body').style.background=`radial-gradient(circle at ${x}% ${y}%,rgba(155,77,255,0.06) 0%,#FFFFFF 55%)`;
+    }
+  });
+  c.addEventListener('mouseleave',()=>{
+    if(c.classList.contains('pc')&&c.querySelector('.pc-body')){
+      c.querySelector('.pc-body').style.background='';
+    }
+  });
+});
+</script>
+</body>
+</html>
